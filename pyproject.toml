@@ -43,7 +43,7 @@ dependencies = [
   "flask>=3.1.3",
   "flask-cors>=6.0.5",
   "gunicorn>=26.2",
-  "nest-simulator>=3.10",
+  "nest-simulator>=3.11.0rc2",
   "restrictedpython>=9.0",
 ]
 
@@ -76,7 +76,7 @@ requires = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"
 
 [tool.uv]
-exclude-newer = "3 days" # It should be at least 3 days (default cooldown in dependabot).
+# exclude-newer = "3 days" # It should be at least 3 days (default cooldown in dependabot).
 
 [tool.coverage.run]
 omit = [
