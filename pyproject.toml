@@ -68,7 +68,7 @@ dev = [
   "pre-commit>=4.7",
   "pytest>=9.2.0",
   "ruff>=0.17.3",
-  "ty>=0.0.97",
+  "ty>=0.0.115",
 ]
 
 [build-system]
@@ -110,4 +110,4 @@ python-version = "3.14"
 
 [tool.ty.rules]
 import-not-found = "ignore"
-unresolved-attribute = "ignore"
+missing-attribute = "ignore"

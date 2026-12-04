@@ -70,6 +70,8 @@ def create_app() -> Flask:
 
             # Find our reference to the current function in the garbage collector.
             frame = inspect.currentframe()
+            if frame is None:
+                return ("Unauthorized", 403)
             code = frame.f_code
             globs = frame.f_globals
             functype = type(lambda: 0)
