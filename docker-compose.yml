@@ -1,0 +1,10 @@
+services:
+  nest-server:
+    image: nest/nest-server:3.0.0rc1
+    ports:
+      - "52425:52425"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:52425"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
