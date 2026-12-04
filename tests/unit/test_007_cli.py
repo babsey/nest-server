@@ -149,13 +149,16 @@ class TestStandaloneApplication:
     def test_load_config_applies_known_options(self):
         app = cli.StandaloneApplication("nest_server.main:create_app()", {"bind": "1.2.3.4:5678", "workers": 3})
         assert app.app_uri == "nest_server.main:create_app()"
+        assert app.cfg is not None
         assert app.cfg.bind == ["1.2.3.4:5678"]
         assert app.cfg.workers == 3
 
     def test_load_config_skips_unknown_and_none(self):
-        default_timeout = cli.StandaloneApplication("x:y").cfg.timeout
+        default_cfg = cli.StandaloneApplication("x:y").cfg
         app = cli.StandaloneApplication("x:y", {"unknown_option": 1, "timeout": None})
-        assert app.cfg.timeout == default_timeout
+        assert default_cfg is not None
+        assert app.cfg is not None
+        assert app.cfg.timeout == default_cfg.timeout
         assert "unknown_option" not in app.cfg.settings
 
     def test_options_default_to_empty(self):

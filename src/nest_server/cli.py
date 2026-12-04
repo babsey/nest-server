@@ -46,6 +46,8 @@ class StandaloneApplication(WSGIApplication):
         super().__init__()
 
     def load_config(self) -> None:
+        if self.cfg is None:
+            raise RuntimeError("Gunicorn configuration is not initialized")
         config = {key: value for key, value in self.options.items() if key in self.cfg.settings and value is not None}
         for key, value in config.items():
             self.cfg.set(key.lower(), value)
