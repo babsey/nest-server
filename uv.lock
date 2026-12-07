@@ -933,7 +933,7 @@ wheels = [
 
 [[package]]
 name = "nest-server"
-version = "3.0.0rc1"
+version = "3.0.0rc2"
 source = { editable = "." }
 dependencies = [
     { name = "click" },
